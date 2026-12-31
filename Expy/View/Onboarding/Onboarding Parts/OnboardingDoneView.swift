@@ -14,6 +14,6 @@ struct OnboardingDoneView: View {
             Text("You're all set!").font(.title2).bold().foregroundStyle(Color.white).multilineTextAlignment(.center)
             
             Text("Let's start your exposure journey together!").font(.system(size: 20, weight: .medium)).foregroundStyle(Color.white).multilineTextAlignment(.center)
-        }
+        }.padding(10)
     }
 }

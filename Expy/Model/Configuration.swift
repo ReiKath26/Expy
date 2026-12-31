@@ -9,14 +9,14 @@ import Foundation
 import SwiftData
 
 
-enum Goal
+enum Goal: CaseIterable
 {
     case alone
     case crowded
     case transportation
 }
 
-enum Grounding
+enum Grounding: CaseIterable
 {
     case breathing
     case observation

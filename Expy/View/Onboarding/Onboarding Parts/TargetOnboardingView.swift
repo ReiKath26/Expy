@@ -18,6 +18,6 @@ struct TargetOnboardingView: View {
             Text("How many exposure session are you planning to do each week?").font(.title2).bold().foregroundStyle(Color.white).multilineTextAlignment(.center)
             
             TextField("Enter your weekly exposure target", value: $setTarget, format: .number).padding(12).textFieldStyle(.plain).foregroundStyle(Color.white).overlay(RoundedRectangle(cornerRadius: 10).stroke(.white, lineWidth: 1.5)).keyboardType(.numberPad)
-        }
+        }.padding(10)
     }
 }

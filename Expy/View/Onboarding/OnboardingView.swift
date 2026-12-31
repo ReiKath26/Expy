@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import UserNotifications
 
 enum OnboardingStep: Int, CaseIterable
 {
@@ -52,13 +53,13 @@ struct OnboardingView: View {
                     case .name:
                         NameOnboardingView(username: $userName)
                     case .goal:
-                        GoalOnboardingView()
+                        GoalOnboardingView(selectedGoal: $selectedGoal)
                     case .activities:
                         ActivityOnboardingView()
                     case .target:
                         TargetOnboardingView(setTarget: $setTarget)
                     case .notif:
-                        NotificationOnboardingView()
+                        NotificationOnboardingView(notif: $notif)
                     case .grounding:
                         GroundingOnboardingView()
                     case .finish:
@@ -72,14 +73,14 @@ struct OnboardingView: View {
                 Button(currentStep == .finish ? "Finish" : currentStep == .welcome ? "Get Started" : "Continue")
                 {
                     nextStep()
-                }.font(.system(size: 20, weight: .semibold)).foregroundStyle(Color(hex: 0x2898D8)).background(Color.white).cornerRadius(16).frame(maxWidth: .infinity)
+                }.font(.system(size: 16, weight: .semibold)).foregroundStyle(Color(hex: 0x2898D8)).background(Color.white).cornerRadius(16).frame(maxWidth: .infinity)
                 
                 Button("Back")
                 {
                     prevStep()
-                }.disabled(currentStep == .welcome || currentStep == .name).font(.system(size: 20, weight: .semibold)).foregroundStyle(Color(hex: 0x2898D8)).background(Color.white).cornerRadius(16).frame(maxWidth: .infinity)
+                }.disabled(currentStep == .welcome || currentStep == .name).font(.system(size: 16, weight: .semibold)).foregroundStyle(Color(hex: 0x2898D8)).background(Color.white).cornerRadius(16).frame(maxWidth: .infinity)
                 
-            }.padding()
+            }.padding(10)
         }
     }
     
@@ -97,7 +98,17 @@ struct OnboardingView: View {
                 print("Failed to save user config: \(error)")
             }
             
-        } else if let next = OnboardingStep(rawValue: currentStep.rawValue + 1)
+        } else if currentStep == .notif
+        {
+            if(notif)
+            {
+                Task{
+                    notif = await requestNotifPermission()
+                    print("Notif set: \(notif)")
+                }
+            }
+        }
+        else if let next = OnboardingStep(rawValue: currentStep.rawValue + 1)
         {
             currentStep = next
         }
@@ -108,6 +119,20 @@ struct OnboardingView: View {
         if let prev = OnboardingStep(rawValue: currentStep.rawValue - 1)
         {
             currentStep = prev
+        }
+    }
+    
+    func requestNotifPermission() async -> Bool
+    {
+        do
+        {
+            let grant = try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])
+            
+            return grant
+        } catch
+        {
+            print("Notif permission request failed: \(error)")
+            return false
         }
     }
 }

@@ -18,6 +18,6 @@ struct NameOnboardingView: View {
             Text("What should we call you?").font(.title2).bold().foregroundStyle(Color.white).multilineTextAlignment(.center)
             
             TextField("Enter your name", text: $username).padding(12).textFieldStyle(.plain).foregroundStyle(Color.white).overlay(RoundedRectangle(cornerRadius: 10).stroke(.white, lineWidth: 1.5))
-        }
+        }.padding(10)
     }
 }
